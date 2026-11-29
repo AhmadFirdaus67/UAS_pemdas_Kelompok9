@@ -338,31 +338,57 @@ function tampilkanDetail(
 // 7. FITUR CREATE
 
 
-// Menambahkan transaksi parkir baru
+// Menghasilkan ID transaksi unik (PRK-001, dst.) dan mencegah duplikasi ID
+function buatIdTransaksi(): string {
+    let idBaru: string = "";
+
+    do {
+        idBaru = `PRK-${String(nomorTransaksi).padStart(3, "0")}`;
+        nomorTransaksi++;
+    } while (
+        daftarTransaksi.find((item) => item.id === idBaru)
+    );
+
+    return idBaru;
+}
+
+// Menambahkan transaksi parkir baru ke dalam daftarTransaksi
 function tambahTransaksi(): void {
     console.log("\n========== TAMBAH TRANSAKSI ==========");
 
+    // Membaca dan memvalidasi seluruh data input parkir dari pengguna
     const data: InputParkir = inputDataParkir();
 
-    // Membuat ID transaksi secara otomatis
-    let id: string = "";
+    // Validasi tambahan: memastikan panjang plat nomor minimal 3 karakter
+    if (data.platNomor.length < 3) {
+        console.log("[ERROR] Plat nomor minimal 3 karakter!");
+        return;
+    }
 
-    do {
-        id = `PRK-${String(nomorTransaksi).padStart(3, "0")}`;
-        nomorTransaksi++;
-    } while (
-        daftarTransaksi.find((item) => item.id === id)
+    // Validasi tambahan: mencegah pencatatan ganda untuk plat nomor yang sudah tersimpan
+    const sudahTerdaftar: TransaksiParkir | undefined = daftarTransaksi.find(
+        (item) => item.platNomor === data.platNomor
     );
 
-    // Menghitung dan menyimpan transaksi
-    const transaksi: TransaksiParkir =
-        hitungTransaksi(data, id);
+    if (sudahTerdaftar !== undefined) {
+        console.log(
+            `[ERROR] Kendaraan dengan plat "${data.platNomor} sudah tercatat pada ID ${sudahTerdaftar.id}!`
+        );
+        return;
+    }
 
+    // Membuat ID unik otomatis dan menghitung rincian tarif parkir
+    const id: string = buatIdTransaksi();
+    const transaksi: TransaksiParkir = hitungTransaksi(data, id);
+
+    // menyimpan objek transaksi baru ke array menggunakan operasi push
     daftarTransaksi.push(transaksi);
 
+    // Menampilkan pesan konfirmasi berhasil dan rincian struk transaksi
     console.log("\n[BERHASIL] Transaksi berhasil disimpan!");
     tampilkanDetail(transaksi);
 }
+
 
 // 8. FITUR READ
 
