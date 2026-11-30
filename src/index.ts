@@ -127,6 +127,10 @@ function inputDataParkir(): InputParkir {
         case 3:
             jenisKendaraan = "Truk";
             break;
+        default:
+            
+            jenisKendaraan = "Tidak Diketahui";
+            break;
     }
 
     const durasiJam: number = inputAngka(
@@ -183,6 +187,10 @@ function hitungTransaksi(
         case "Truk":
             tarifJamPertama = 8000;
             tarifJamBerikut = 5000;
+            break;
+        default:
+            tarifJamPertama = 0;
+            tarifJamBerikut = 0;
             break;
     }
 
