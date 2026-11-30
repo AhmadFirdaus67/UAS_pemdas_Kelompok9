@@ -50,28 +50,40 @@ function inputTeks(pesan: string): string {
 }
 
 // Membaca input angka dan memeriksa batas nilainya
-function inputAngka(
-    pesan: string,
-    minimal: number,
-    maksimal: number
-): number {
+// Membaca dan memvalidasi input bilangan bulat dalam rentang tertentu
+function inputAngka(pesan: string, minimal: number, maksimal: number): number {
     while (true) {
         const jawaban: string = inputTeks(pesan);
-        const angka: number = Number(jawaban);
 
-        if (
-            jawaban !== "" &&
-            Number.isInteger(angka) &&
-            angka >= minimal &&
-            angka <= maksimal
-        ) {
-            return angka;
+        // Validasi 1: menolak input kosong
+        if (jawaban === "") {
+            console.log("[ERROR] Input tidak boleh kosong!");
+            continue;
         }
 
-        console.log("[ERROR] Masukkan angka yang sesuai!");
+        const angka: number = Number(jawaban);
+
+        // Validasi 2: menolak input bukan angka (NaN)
+        if (Number.isNaN(angka)) {
+            console.log("[ERROR] Input harus berupa angka yang valid (bukan huruf/simbol)!");
+            continue;
+        }
+
+        // Validasi 3: menolak nilai negatif
+        if (angka < 0) {
+            console.log("[ERROR] Nilai tidak boleh negatif!");
+            continue;
+        }
+
+        // Validasi 4: memastikan bilangan bulat dan sesuai rentang minimal-maksimal
+        if (!Number.isInteger(angka) || angka < minimal || angka > maksimal) {
+            console.log(`[ERROR] Masukkan bilangan bulat antara ${minimal} sampai ${maksimal}!`);
+            continue;
+        }
+
+        return angka;
     }
 }
-
 // Membaca status member dengan pilihan Ya atau Tidak
 function inputMember(): boolean {
     while (true) {
