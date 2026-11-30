@@ -83,7 +83,6 @@ function inputAngka(pesan: string, minimal: number, maksimal: number): number {
         return angka;
     }
 }
-
 // Membaca status member dengan pilihan Ya atau Tidak
 function inputMember(): boolean {
     while (true) {
