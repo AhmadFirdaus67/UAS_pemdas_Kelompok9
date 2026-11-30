@@ -7,7 +7,7 @@ Program Studi Teknologi Informasi, Fakultas Vokasi, Universitas Brawijaya (2026)
 
 1. **Angga Ardian Putra** — NIM: `263140707111007` | GitHub: [@anggaardian21](https://github.com/anggaardian21)
 2. **Ahmad Firdaus Dhaifullah** — NIM: `263140707111010` | GitHub: [@AhmadFirdaus67](https://github.com/AhmadFirdaus67)
-3. **Satrio Kinantan T. K.** — NIM: `263140707111015` | GitHub: [@satrioktk](https://github.com/satrioktk)
+3. **Satrio Kinantan T. K.** — NIM: `263140707111015` | GitHub: [@satrioktk](https://github.com/AhmadFirdaus67/UAS_pemdas_Kelompok9/pull/12)
 
 ## Tabel Pembagian Tugas & Kontribusi Tim
 
