@@ -411,32 +411,59 @@ function tambahTransaksi(): void {
 
 // 8. FITUR READ
 
-// Menampilkan seluruh transaksi yang tersimpan
-function tampilkanSemuaTransaksi(): void {
-    console.log("\n========== DAFTAR TRANSAKSI ==========");
+// Menghitung total pendapatan dari seluruh transaksi menggunakan loop for...of
+function hitungTotalPendapatan(): number {
+    let total: number = 0;
 
+    for (const transaksi of daftarTransaksi) {
+        total += transaksi.totalBayar;
+    }
+
+    return total;
+}
+
+// Menampilkan seluruh transaksi dalam format tabel rapi di terminal
+function tampilkanSemuaTransaksi(): void {
+    console.log("\n======================= DAFTAR TRANSAKSI =======================");
+
+    // Kasus tepi: apabila belum ada data transaksi yang tersimpan
     if (daftarTransaksi.length === 0) {
         console.log("Belum ada transaksi yang tersimpan.");
         return;
     }
 
-    // Variabel untuk menghitung total pendapatan
-    let totalPendapatan: number = 0;
+    console.log(
+        "ID".padEnd(8) +
+        " | " +
+        "Plat Nomor".padEnd(12) +
+        " | " +
+        "Kendaraan".padEnd(9) +
+        " | " +
+        "Durasi".padEnd(6) +
+        " | " +
+        "Status".padEnd(10) +
+        " | " +
+        "Total Bayar"
+    );
+    console.log("-".repeat(66));
 
     for (const transaksi of daftarTransaksi) {
-        console.log("--------------------------------------");
-        console.log(`ID           : ${transaksi.id}`);
-        console.log(`Plat Nomor   : ${transaksi.platNomor}`);
-        console.log(`Kendaraan    : ${transaksi.jenisKendaraan}`);
-        console.log(`Durasi       : ${transaksi.durasiJam} jam`);
-        console.log(`Total Bayar  : Rp ${transaksi.totalBayar}`);
+        const kolomId: string = transaksi.id.padEnd(8);
+        const kolomPlat: string = transaksi.platNomor.padEnd(12);
+        const kolomJenis: string = transaksi.jenisKendaraan.padEnd(9);
+        const kolomDurasi: string = (transaksi.durasiJam + " jam").padEnd(6);
+        const kolomStatus: string = (transaksi.isMember ? "Member" : "Non-member").padEnd(10);
+        const kolomTotal: string = "Rp " + transaksi.totalBayar;
 
-        // Menjumlahkan seluruh total pembayaran
-        totalPendapatan += transaksi.totalBayar;
+        console.log(
+            kolomId + " | " + kolomPlat + " | " + kolomJenis + " | " + kolomDurasi + " | " + kolomStatus + " | " + kolomTotal
+        );
     }
 
-    console.log("--------------------------------------");
-    console.log(`Jumlah transaksi : ${daftarTransaksi.length}`);
+    const totalPendapatan: number = hitungTotalPendapatan();
+
+    console.log("-".repeat(66));
+    console.log(`Jumlah transaksi : ${daftarTransaksi.length} data`);
     console.log(`TOTAL PENDAPATAN : Rp ${totalPendapatan}`);
 }
 
