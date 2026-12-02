@@ -695,15 +695,22 @@ function main(): void {
                 tampilkanSemuaTransaksi();
 
                 if (daftarTransaksi.length > 0) {
+                 while (true){
                     const lihatDetail: string = inputTeks(
                         "Lihat detail transaksi berdasarkan ID? (y/n): "
                     ).toLowerCase();
 
                     if (lihatDetail === "y") {
                         cariDetailID();
-                    }
+                     break;    
+                } else if (lihatDetail === "n"){
+                     break;
                 }
-                break;
+               
+                    console.log("[ERROR] Pilihan tidak valid! masukan y atau n.");
+                 }
+          } 
+          break;
 
             case "3":
                 ubahTransaksi();
