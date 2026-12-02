@@ -480,7 +480,7 @@ function cariDetailID(): void {
 
     //Kasus tepi: menolak input 10 kosong
     if (id === "") {
-        console.log("[ERROR] 10 Transaksi tidak bolleh kosong!");
+        console.log("[ERROR] ID Transaksi tidak boleh kosong!");
         return;
     }
 
@@ -488,7 +488,7 @@ function cariDetailID(): void {
 
     //kasus tepi: menampilkan pesan khusus apabila 10 tidak ditemukan
     if (Transaksi === undefined) {
-        console.log (`[ERROR] Transaksi dengan 10 "${id}" tidak ditemukan! `);
+        console.log (`[ERROR] Transaksi dengan ID "${id}" tidak ditemukan!`);
     } else {
         tampilkanDetail(Transaksi);
     }
