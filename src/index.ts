@@ -467,21 +467,33 @@ function tampilkanSemuaTransaksi(): void {
     console.log(`TOTAL PENDAPATAN : Rp ${totalPendapatan}`);
 }
 
+// Mencari satu transaksi berdasarkan ID menggunakan metode find
+function cariTransaksiById(id: string): TransaksiParkir | undefined{
+    return daftarTransaksi.find((item) => item.id === id);
+}   
+
 // Menampilkan detail transaksi berdasarkan ID
 function cariDetailID(): void {
     const id: string = inputTeks(
-        "Masukkan ID transaksi: "
+        "Masukkan ID Transaksi: "
     ).toUpperCase();
 
-    const transaksi: TransaksiParkir | undefined =
-        daftarTransaksi.find((item) => item.id === id);
+    //Kasus tepi: menolak input 10 kosong
+    if (id === "") {
+        console.log("[ERROR] 10 Transaksi tidak bolleh kosong!");
+        return;
+    }
 
-    if (transaksi === undefined) {
-        console.log("[ERROR] Transaksi tidak ditemukan!");
+    const Transaksi: TransaksiParkir | undefined = cariTransaksiById(id);
+
+    //kasus tepi: menampilkan pesan khusus apabila 10 tidak ditemukan
+    if (Transaksi === undefined) {
+        console.log (`[ERROR] Transaksi dengan 10 "${id}" tidak ditemukan! `);
     } else {
-        tampilkanDetail(transaksi);
+        tampilkanDetail(Transaksi);
     }
 }
+
 // 9. FITUR UPDATE
 
 // Mengubah data transaksi berdasarkan ID
