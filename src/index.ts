@@ -663,15 +663,15 @@ function main(): void {
 
                     if (lihatDetail === "y") {
                         cariDetailID();
-                     break    
-                } else if (LihatDetail === "n"){
+                     break;    
+                } else if (lihatDetail === "n"){
                      break;
                 }
                
-                    console.log("[ERROR] Pilihan tidak valid! masukan y atau n.'
-                                }
-                              } 
-          brak;
+                    console.log("[ERROR] Pilihan tidak valid! masukan y atau n.");
+                 }
+          } 
+          break;
 
             case "3":
                 ubahTransaksi();
