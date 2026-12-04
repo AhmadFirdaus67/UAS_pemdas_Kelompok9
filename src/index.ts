@@ -687,8 +687,30 @@ function main(): void {
 
         // Menjalankan fitur sesuai pilihan pengguna
         switch (pilihan) {
-            case "1":
-                tambahTransaksi();
+           case "1":
+                // Perulangan agar pengguna dapat menambah transaksi berulang tanpa kembali ke menu utama
+                while (true) {
+                    tambahTransaksi();
+
+                    let tambahLagi: string = "";
+
+                    // Validasi input konfirmasi tambah transaksi lagi (y/n)
+                    while (true) {
+                        tambahLagi = inputTeks(
+                            "\nIngin tambah transaksi lagi? (y/n): "
+                        ).toLowerCase();
+
+                        if (tambahLagi === "y" || tambahLagi === "n") {
+                            break;
+                        }
+
+                        console.log("[ERROR] Pilihan tidak valid! Masukkan y atau n.");
+                    }
+
+                    if (tambahLagi === "n") {
+                        break;
+                    }
+                }
                 break;
 
             case "2":
