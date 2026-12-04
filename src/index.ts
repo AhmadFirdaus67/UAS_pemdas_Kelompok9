@@ -496,70 +496,291 @@ function cariDetailID(): void {
 
 // 9. FITUR UPDATE
 
-// Mengubah data transaksi berdasarkan ID
+// Mengubah data transaksi berdasarkan ID (mendukung melewati kolom dengan Enter)
 function ubahTransaksi(): void {
     console.log("\n========== UBAH TRANSAKSI ==========");
 
+    // Kasus tepi: apabila belum ada data transaksi yang tersimpan
+    if (daftarTransaksi.length === 0) {
+        console.log("Belum ada transaksi yang tersimpan.");
+        return;
+    }
+
+    // Membaca ID transaksi yang akan diubah
     const id: string = inputTeks(
-        "Masukkan ID transaksi: "
+        "Masukkan ID transaksi yang akan diubah: "
     ).toUpperCase();
 
+    // Validasi ID tidak boleh kosong
+    if (id === "") {
+        console.log("[ERROR] ID transaksi tidak boleh kosong!");
+        return;
+    }
+
+    // Mencari posisi indeks transaksi di dalam array
     const indeks: number = daftarTransaksi.findIndex(
         (item) => item.id === id
     );
 
+    // Kasus tepi: apabila ID tidak ditemukan
     if (indeks === -1) {
-        console.log("[ERROR] Transaksi tidak ditemukan!");
+        console.log(`[ERROR] Transaksi dengan ID "${id}" tidak ditemukan!`);
         return;
     }
 
+    const dataLama: TransaksiParkir = daftarTransaksi[indeks];
+
+    // Menampilkan data transaksi lama terlebih dahulu sebelum diubah
     console.log("\nData transaksi lama:");
-    tampilkanDetail(daftarTransaksi[indeks]);
+    tampilkanDetail(dataLama);
 
-    console.log("\nMasukkan data transaksi yang baru.");
+    console.log("\nMasukkan data baru (tekan Enter jika kolom tidak ingin diubah):");
 
-    const dataBaru: InputParkir = inputDataParkir();
+    // 1. Pembaruan Plat Nomor (opsional diubah)
+    let platBaru: string = dataLama.platNomor;
+    while (true) {
+        const inputPlat: string = inputTeks(
+            `Plat nomor [${dataLama.platNomor}]: `
+        ).toUpperCase();
 
-    // Menghitung ulang transaksi dengan ID yang sama
-    daftarTransaksi[indeks] =
-        hitungTransaksi(dataBaru, id);
+        // Jika ditekan Enter, pertahankan nilai plat nomor lama
+        if (inputPlat === "") {
+            break;
+        }
+
+        // Validasi panjang minimal plat nomor
+        if (inputPlat.length < 3) {
+            console.log("[ERROR] Plat nomor minimal 3 karakter!");
+            continue;
+        }
+
+        // Validasi anti-duplikasi plat nomor dengan transaksi ID lain
+        const duplikat: TransaksiParkir | undefined = daftarTransaksi.find(
+            (item) => item.id !== id && item.platNomor === inputPlat
+        );
+
+        if (duplikat !== undefined) {
+            console.log(
+                `[ERROR] Kendaraan dengan plat "${inputPlat}" sudah tercatat pada ID ${duplikat.id}!`
+            );
+            continue;
+        }
+
+        platBaru = inputPlat;
+        break;
+    }
+
+    // 2. Pembaruan Jenis Kendaraan (opsional diubah)
+    let jenisBaru: string = dataLama.jenisKendaraan;
+    while (true) {
+        const inputJenis: string = inputTeks(
+            `Jenis kendaraan [${dataLama.jenisKendaraan}] (1=Motor, 2=Mobil, 3=Truk): `
+        );
+
+        if (inputJenis === "") {
+            break;
+        }
+
+        const angkaJenis: number = Number(inputJenis);
+        if (
+            Number.isNaN(angkaJenis) ||
+            !Number.isInteger(angkaJenis) ||
+            angkaJenis < 1 ||
+            angkaJenis > 3
+        ) {
+            console.log("[ERROR] Masukkan pilihan 1, 2, 3, atau tekan Enter untuk melewati!");
+            continue;
+        }
+
+        switch (angkaJenis) {
+            case 1:
+                jenisBaru = "Motor";
+                break;
+            case 2:
+                jenisBaru = "Mobil";
+                break;
+            case 3:
+                jenisBaru = "Truk";
+                break;
+        }
+        break;
+    }
+
+    // 3. Pembaruan Durasi Parkir (opsional diubah)
+    let durasiBaru: number = dataLama.durasiJam;
+    while (true) {
+        const inputDurasi: string = inputTeks(
+            `Lama parkir [${dataLama.durasiJam} jam]: `
+        );
+
+        if (inputDurasi === "") {
+            break;
+        }
+
+        const angkaDurasi: number = Number(inputDurasi);
+        if (
+            Number.isNaN(angkaDurasi) ||
+            !Number.isInteger(angkaDurasi) ||
+            angkaDurasi < 1 ||
+            angkaDurasi > 100000
+        ) {
+            console.log("[ERROR] Masukkan bilangan bulat antara 1 sampai 100000, atau tekan Enter untuk melewati!");
+            continue;
+        }
+
+        durasiBaru = angkaDurasi;
+        break;
+    }
+
+    // 4. Pembaruan Kategori Hari (opsional diubah)
+    let hariBaru: number = dataLama.hari;
+    while (true) {
+        const inputHari: string = inputTeks(
+            `Hari [${dataLama.hari}: 1=Senin-Jumat, 2=Sabtu, 3=Minggu]: `
+        );
+
+        if (inputHari === "") {
+            break;
+        }
+
+        const angkaHari: number = Number(inputHari);
+        if (
+            Number.isNaN(angkaHari) ||
+            !Number.isInteger(angkaHari) ||
+            angkaHari < 1 ||
+            angkaHari > 3
+        ) {
+            console.log("[ERROR] Masukkan pilihan 1, 2, 3, atau tekan Enter untuk melewati!");
+            continue;
+        }
+
+        hariBaru = angkaHari;
+        break;
+    }
+
+    // 5. Pembaruan Status Member (opsional diubah)
+    let memberBaru: boolean = dataLama.isMember;
+    while (true) {
+        const inputStatus: string = inputTeks(
+            `Apakah member? [${dataLama.isMember ? "ya" : "tidak"}] (ya/tidak): `
+        ).toLowerCase();
+
+        if (inputStatus === "") {
+            break;
+        }
+
+        if (inputStatus === "ya") {
+            memberBaru = true;
+            break;
+        } else if (inputStatus === "tidak") {
+            memberBaru = false;
+            break;
+        }
+
+        console.log("[ERROR] Masukkan ya, tidak, atau tekan Enter untuk melewati!");
+    }
+
+    // 6. Pembaruan Metode Pembayaran (opsional diubah)
+    let metodeBaru: number = dataLama.metodeBayar;
+    while (true) {
+        const inputMetode: string = inputTeks(
+            `Metode bayar [${dataLama.metodeBayar}: 1=Tunai, 2=E-Money, 3=QRIS]: `
+        );
+
+        if (inputMetode === "") {
+            break;
+        }
+
+        const angkaMetode: number = Number(inputMetode);
+        if (
+            Number.isNaN(angkaMetode) ||
+            !Number.isInteger(angkaMetode) ||
+            angkaMetode < 1 ||
+            angkaMetode > 3
+        ) {
+            console.log("[ERROR] Masukkan pilihan 1, 2, 3, atau tekan Enter untuk melewati!");
+            continue;
+        }
+
+        metodeBaru = angkaMetode;
+        break;
+    }
+
+    // Menyusun objek masukan terbaru
+    const dataBaru: InputParkir = {
+        platNomor: platBaru,
+        jenisKendaraan: jenisBaru,
+        durasiJam: durasiBaru,
+        hari: hariBaru,
+        isMember: memberBaru,
+        metodeBayar: metodeBaru
+    };
+
+    // Menghitung ulang biaya parkir dan diskon dengan ID yang sama
+    daftarTransaksi[indeks] = hitungTransaksi(dataBaru, id);
 
     console.log("\n[BERHASIL] Data transaksi berhasil diperbarui!");
     tampilkanDetail(daftarTransaksi[indeks]);
 }
-
 // 10. FITUR DELETE
 
-// Menghapus transaksi berdasarkan ID
+// Menghapus transaksi berdasarkan ID dengan konfirmasi (y/n)
 function hapusTransaksi(): void {
     console.log("\n========== HAPUS TRANSAKSI ==========");
 
+    // Kasus tepi: apabila belum ada data transaksi yang tersimpan
+    if (daftarTransaksi.length === 0) {
+        console.log("Belum ada transaksi yang tersimpan.");
+        return;
+    }
+
+    // Membaca ID transaksi yang akan dihapus
     const id: string = inputTeks(
-        "Masukkan ID transaksi: "
+        "Masukkan ID transaksi yang akan dihapus: "
     ).toUpperCase();
 
+    // Validasi ID tidak boleh kosong
+    if (id === "") {
+        console.log("[ERROR] ID transaksi tidak boleh kosong!");
+        return;
+    }
+
+    // Mencari posisi indeks transaksi di dalam array
     const indeks: number = daftarTransaksi.findIndex(
         (item) => item.id === id
     );
 
+    // Kasus tepi: apabila ID tidak ditemukan
     if (indeks === -1) {
-        console.log("[ERROR] Transaksi tidak ditemukan!");
+        console.log(`[ERROR] Transaksi dengan ID "${id}" tidak ditemukan!`);
         return;
     }
 
+    // Menampilkan detail transaksi yang akan dihapus sebagai bahan konfirmasi
     tampilkanDetail(daftarTransaksi[indeks]);
 
-    const konfirmasi: string = inputTeks(
-        "Yakin ingin menghapus? (y/n): "
-    ).toLowerCase();
+    // Perulangan validasi konfirmasi penghapusan (y/n)
+    while (true) {
+        const konfirmasi: string = inputTeks(
+            "Yakin ingin menghapus transaksi ini? (y/n): "
+        ).toLowerCase();
 
-    if (konfirmasi === "y") {
-        daftarTransaksi.splice(indeks, 1);
-        console.log("[BERHASIL] Transaksi berhasil dihapus!");
-    } else {
-        console.log("Penghapusan transaksi dibatalkan.");
+        if (konfirmasi === "y") {
+            // Menghapus 1 elemen pada posisi indeks menggunakan metode splice
+            daftarTransaksi.splice(indeks, 1);
+            console.log(
+                `[BERHASIL] Transaksi ${id} berhasil dihapus! (Sisa data: ${daftarTransaksi.length})`
+            );
+            break;
+        } else if (konfirmasi === "n") {
+            console.log("Penghapusan transaksi dibatalkan.");
+            break;
+        }
+
+        console.log("[ERROR] Pilihan tidak valid! Masukkan y atau n.");
     }
 }
+ 
 // 11. FITUR SEARCH
 
 // Mencari transaksi berdasarkan keyword dan filter
@@ -687,8 +908,30 @@ function main(): void {
 
         // Menjalankan fitur sesuai pilihan pengguna
         switch (pilihan) {
-            case "1":
-                tambahTransaksi();
+           case "1":
+                // Perulangan agar pengguna dapat menambah transaksi berulang tanpa kembali ke menu utama
+                while (true) {
+                    tambahTransaksi();
+
+                    let tambahLagi: string = "";
+
+                    // Validasi input konfirmasi tambah transaksi lagi (y/n)
+                    while (true) {
+                        tambahLagi = inputTeks(
+                            "\nIngin tambah transaksi lagi? (y/n): "
+                        ).toLowerCase();
+
+                        if (tambahLagi === "y" || tambahLagi === "n") {
+                            break;
+                        }
+
+                        console.log("[ERROR] Pilihan tidak valid! Masukkan y atau n.");
+                    }
+
+                    if (tambahLagi === "n") {
+                        break;
+                    }
+                }
                 break;
 
             case "2":
