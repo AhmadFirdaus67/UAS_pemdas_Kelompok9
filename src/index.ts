@@ -724,64 +724,62 @@ function ubahTransaksi(): void {
 }
 // 10. FITUR DELETE
 
-// Menghapus transaksi berdasarkan ID
+// Menghapus transaksi berdasarkan ID dengan konfirmasi (y/n)
 function hapusTransaksi(): void {
     console.log("\n========== HAPUS TRANSAKSI ==========");
-// kasus tepi: apabila belum ada data transaksi yang tersimpam
- if (daftarTransaksi.length ===0){
-  console.log("belum ada transaksi yang tersimpam.:);
-              return;
- }
- //membaca ID transaksi yang akan dihapus
- const id:string = inputteks(:Masukan ID transaksi yang akan dihapus:"
-  ).toupperCase();
 
- //validasi ID tidak boleh kosong
- if(id===""){
-  console.log("[ERROR] ID
-              transaksi tidak boleh kosong!");
-   return;
- }
- // Mencari posisi indeks transaksi di dalam array const indeks:number =
- DaftarTransaksi.findlndex(
-  (item) =>item.id===id
-   );
- // kasus tepi: apabila ID tidak ditemukan
- if(indeks ===-1){
-  console.log [ERROR]
-  Transaksi dengan ID "${id}" tidak ditemukan!);
-  return;
- }
- // menampilkan detail transaksi yang akan dihapus sebagai bahan konfirmasi
- tampilkandetail(daftarTransaksaksi[indeks];
- //perulangan validasi
- konfirmasi penghapusan (y/n)
- while (true){
-  const konfirmasi: string =
-   inputTeks(
-    "yakin ingin menghapus transaksi?"(y/n)
-    ).tolowercase();
+    // Kasus tepi: apabila belum ada data transaksi yang tersimpan
+    if (daftarTransaksi.length === 0) {
+        console.log("Belum ada transaksi yang tersimpan.");
+        return;
+    }
 
-  if (konfirmasi ==="y"){
-   // Menghapus 1
- elemen pada posisi indeks menggunakan metode splice
+    // Membaca ID transaksi yang akan dihapus
+    const id: string = inputTeks(
+        "Masukkan ID transaksi yang akan dihapus: "
+    ).toUpperCase();
 
-   daftarTransaksi.splice(indeks,1);
-   console.log(
-    [BERHASIL]
-    Transaksi ${id} berhasil dihapus! (Sisa data: ${DaftarTransaksi.lenght})
-   );
-   break;
-  }else if(konfimrmasi === "n"){
+    // Validasi ID tidak boleh kosong
+    if (id === "") {
+        console.log("[ERROR] ID transaksi tidak boleh kosong!");
+        return;
+    }
 
-   console.log("Penghapusan Transaksi dibatalkan");
-   break;
-  }
-  console.log("[ERROR] Pilihan tidak valid!Masukan y atau n.");
- }
+    // Mencari posisi indeks transaksi di dalam array
+    const indeks: number = daftarTransaksi.findIndex(
+        (item) => item.id === id
+    );
+
+    // Kasus tepi: apabila ID tidak ditemukan
+    if (indeks === -1) {
+        console.log(`[ERROR] Transaksi dengan ID "${id}" tidak ditemukan!`);
+        return;
+    }
+
+    // Menampilkan detail transaksi yang akan dihapus sebagai bahan konfirmasi
+    tampilkanDetail(daftarTransaksi[indeks]);
+
+    // Perulangan validasi konfirmasi penghapusan (y/n)
+    while (true) {
+        const konfirmasi: string = inputTeks(
+            "Yakin ingin menghapus transaksi ini? (y/n): "
+        ).toLowerCase();
+
+        if (konfirmasi === "y") {
+            // Menghapus 1 elemen pada posisi indeks menggunakan metode splice
+            daftarTransaksi.splice(indeks, 1);
+            console.log(
+                `[BERHASIL] Transaksi ${id} berhasil dihapus! (Sisa data: ${daftarTransaksi.length})`
+            );
+            break;
+        } else if (konfirmasi === "n") {
+            console.log("Penghapusan transaksi dibatalkan.");
+            break;
+        }
+
+        console.log("[ERROR] Pilihan tidak valid! Masukkan y atau n.");
+    }
 }
-  
-    
  
 // 11. FITUR SEARCH
 
