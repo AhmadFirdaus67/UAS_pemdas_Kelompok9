@@ -998,10 +998,15 @@ function main(): void {
                 hapusTransaksi();
                 break;
 
-            case "5":
+           case "5":
                 // Perulangan agar pengguna dapat melakukan pencarian berulang tanpa kembali ke menu utama
                 while (true) {
                     cariTransaksi();
+
+                    // Jika data masih kosong, langsung kembali ke menu utama tanpa konfirmasi ulang
+                    if (daftarTransaksi.length === 0) {
+                        break;
+                    }
 
                     let cariLagi: string = "";
 
