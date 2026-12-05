@@ -964,7 +964,29 @@ function main(): void {
                 break;
 
             case "5":
-                cariTransaksi();
+                // Perulangan agar pengguna dapat melakukan pencarian berulang tanpa kembali ke menu utama
+                while (true) {
+                    cariTransaksi();
+
+                    let cariLagi: string = "";
+
+                    // Validasi input konfirmasi pencarian lagi (y/n)
+                    while (true) {
+                        cariLagi = inputTeks(
+                            "\nIngin mencari transaksi lagi? (y/n): "
+                        ).toLowerCase();
+
+                        if (cariLagi === "y" || cariLagi === "n") {
+                            break;
+                        }
+
+                        console.log("[ERROR] Pilihan tidak valid! Masukkan y atau n.");
+                    }
+
+                    if (cariLagi === "n") {
+                        break;
+                    }
+                }
                 break;
 
             case "6":
