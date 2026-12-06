@@ -422,15 +422,14 @@ function hitungTotalPendapatan(): number {
     return total;
 }
 
-// Menampilkan seluruh transaksi dalam format tabel rapi di terminal
-function tampilkanSemuaTransaksi(): void {
-    console.log("\n======================= DAFTAR TRANSAKSI =======================");
+/ Menghitung proyeksi pendapatan kotor beberapa hari operasional menggunakan operator *=
+function hitungProyeksiPendapatan(totalHarian: number, jumlahHari: number): number {
+    let proyeksi: number = totalHarian;
+    // Mengalikan total pendapatan harian dengan jumlah hari operasional
+    proyeksi *= jumlahHari;
+    return proyeksi;
+}
 
-    // Kasus tepi: apabila belum ada data transaksi yang tersimpan
-    if (daftarTransaksi.length === 0) {
-        console.log("Belum ada transaksi yang tersimpan.");
-        return;
-    }
 
     console.log(
         "ID".padEnd(8) +
@@ -465,12 +464,14 @@ function tampilkanSemuaTransaksi(): void {
     console.log("-".repeat(66));
     console.log(`Jumlah transaksi : ${daftarTransaksi.length} data`);
     console.log(`TOTAL PENDAPATAN : Rp ${totalPendapatan}`);
+console.log( proyeksi 7 hari : Rp $ {totalPendapatan(totalpendapatan, 7)});
 }
 
 // Mencari satu transaksi berdasarkan ID menggunakan metode find
 function cariTransaksiById(id: string): TransaksiParkir | undefined{
-    return daftarTransaksi.find((item) => item.id === id);
-}   
+    return daftarTransaksi.find((item) => item.id === id)
+} 
+
 
 // Menampilkan detail transaksi berdasarkan ID
 function cariDetailID(): void {
