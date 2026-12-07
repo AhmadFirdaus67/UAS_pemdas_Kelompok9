@@ -431,7 +431,14 @@ function hitungProyeksiPendapatan(totalHarian: number, jumlahHari: number): numb
 }
 
 //Menampilkan seluruh transaksi dalam format tabel
-function tampilkanSemuaTransaksi(): void {}
+function tampilkanSemuaTransaksi(): void {
+    console.log("\n======================= DAFTAR TRANSAKSI =======================");
+
+    //Kasus tepi: apabila belum ada data transaksi tersimpan
+    if (daftarTransaksi.length === 0) {
+        console.log("Belum ada transaksi yang tersimpan.");
+        return;
+    }
 
     console.log(
         "ID".padEnd(8) +
@@ -467,6 +474,7 @@ function tampilkanSemuaTransaksi(): void {}
     console.log(`Jumlah transaksi : ${daftarTransaksi.length} data`);
     console.log(`TOTAL PENDAPATAN : Rp ${totalPendapatan}`);
     console.log(`Proyeksi 7 hari : Rp ${hitungProyeksiPendapatan(totalPendapatan, 7)}`);
+}
 
 // Mencari satu transaksi berdasarkan ID menggunakan metode find
 function cariTransaksiById(id: string): TransaksiParkir | undefined{
