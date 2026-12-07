@@ -422,7 +422,7 @@ function hitungTotalPendapatan(): number {
     return total;
 }
 
-/ Menghitung proyeksi pendapatan kotor beberapa hari operasional menggunakan operator *=
+// Menghitung proyeksi pendapatan kotor beberapa hari operasional menggunakan operator *=
 function hitungProyeksiPendapatan(totalHarian: number, jumlahHari: number): number {
     let proyeksi: number = totalHarian;
     // Mengalikan total pendapatan harian dengan jumlah hari operasional
@@ -430,6 +430,8 @@ function hitungProyeksiPendapatan(totalHarian: number, jumlahHari: number): numb
     return proyeksi;
 }
 
+//Menampilkan seluruh transaksi dalam format tabel
+function tampilkanSemuaTransaksi(): void {}
 
     console.log(
         "ID".padEnd(8) +
@@ -464,8 +466,7 @@ function hitungProyeksiPendapatan(totalHarian: number, jumlahHari: number): numb
     console.log("-".repeat(66));
     console.log(`Jumlah transaksi : ${daftarTransaksi.length} data`);
     console.log(`TOTAL PENDAPATAN : Rp ${totalPendapatan}`);
-console.log( proyeksi 7 hari : Rp $ {totalPendapatan(totalpendapatan, 7)});
-}
+    console.log(`Proyeksi 7 hari : Rp ${hitungProyeksiPendapatan(totalPendapatan, 7)}`);
 
 // Mencari satu transaksi berdasarkan ID menggunakan metode find
 function cariTransaksiById(id: string): TransaksiParkir | undefined{
