@@ -422,11 +422,19 @@ function hitungTotalPendapatan(): number {
     return total;
 }
 
-// Menampilkan seluruh transaksi dalam format tabel rapi di terminal
+// Menghitung proyeksi pendapatan kotor beberapa hari operasional menggunakan operator *=
+function hitungProyeksiPendapatan(totalHarian: number, jumlahHari: number): number {
+    let proyeksi: number = totalHarian;
+    // Mengalikan total pendapatan harian dengan jumlah hari operasional
+    proyeksi *= jumlahHari;
+    return proyeksi;
+}
+
+//Menampilkan seluruh transaksi dalam format tabel
 function tampilkanSemuaTransaksi(): void {
     console.log("\n======================= DAFTAR TRANSAKSI =======================");
 
-    // Kasus tepi: apabila belum ada data transaksi yang tersimpan
+    //Kasus tepi: apabila belum ada data transaksi tersimpan
     if (daftarTransaksi.length === 0) {
         console.log("Belum ada transaksi yang tersimpan.");
         return;
@@ -465,12 +473,14 @@ function tampilkanSemuaTransaksi(): void {
     console.log("-".repeat(66));
     console.log(`Jumlah transaksi : ${daftarTransaksi.length} data`);
     console.log(`TOTAL PENDAPATAN : Rp ${totalPendapatan}`);
+    console.log(`Proyeksi 7 hari : Rp ${hitungProyeksiPendapatan(totalPendapatan, 7)}`);
 }
 
 // Mencari satu transaksi berdasarkan ID menggunakan metode find
 function cariTransaksiById(id: string): TransaksiParkir | undefined{
-    return daftarTransaksi.find((item) => item.id === id);
-}   
+    return daftarTransaksi.find((item) => item.id === id)
+} 
+
 
 // Menampilkan detail transaksi berdasarkan ID
 function cariDetailID(): void {
@@ -783,35 +793,36 @@ function hapusTransaksi(): void {
  
 // 11. FITUR SEARCH
 
-// Mencari transaksi berdasarkan keyword dan filter
+// Mencari transaksi berdasarkan kata kunci (case-insensitive) dan filter ganda
 function cariTransaksi(): void {
     console.log("\n========== CARI TRANSAKSI ==========");
 
-    // Memeriksa apakah data transaksi masih kosong
+    // Kasus tepi: memeriksa apakah data transaksi masih kosong
     if (daftarTransaksi.length === 0) {
         console.log("Data transaksi masih kosong.");
         return;
     }
 
+    // Membaca kata kunci pencarian dan mengubah ke huruf kecil (case-insensitive)
     const keyword: string = inputTeks(
-        "Masukkan keyword (plat/jenis kendaraan/ID): "
+        "Masukkan kata kunci (ID / Plat Nomor / Jenis Kendaraan, kosongkan untuk semua): "
     ).toLowerCase();
 
+    // Filter 1: Kategori jenis kendaraan
     console.log("\nFilter jenis kendaraan:");
     console.log("0. Semua kendaraan");
     console.log("1. Motor");
     console.log("2. Mobil");
     console.log("3. Truk");
 
-    const filter: number = inputAngka(
-        "Pilih filter: ",
+    const filterJenis: number = inputAngka(
+        "Pilih filter kendaraan (0-3): ",
         0,
         3
     );
 
     let jenisFilter: string = "";
-
-    switch (filter) {
+    switch (filterJenis) {
         case 1:
             jenisFilter = "Motor";
             break;
@@ -821,42 +832,76 @@ function cariTransaksi(): void {
         case 3:
             jenisFilter = "Truk";
             break;
+        default:
+            jenisFilter = "";
+            break;
     }
 
-    // Mencari transaksi berdasarkan keyword dan jenis kendaraan
-    const hasil: TransaksiParkir[] =
-        daftarTransaksi.filter((item) => {
-            const cocokKeyword: boolean =
-                item.platNomor.toLowerCase().includes(keyword) ||
-                item.jenisKendaraan.toLowerCase().includes(keyword) ||
-                item.id.toLowerCase().includes(keyword);
+    // Filter 2: Status keanggotaan (Member / Non-Member)
+    console.log("\nFilter status member:");
+    console.log("0. Semua status");
+    console.log("1. Member");
+    console.log("2. Non-Member");
 
-            const cocokJenis: boolean =
-                filter === 0 ||
-                item.jenisKendaraan.toLowerCase() ===
-                jenisFilter.toLowerCase();
+    const filterMember: number = inputAngka(
+        "Pilih filter status (0-2): ",
+        0,
+        2
+    );
 
-            return cocokKeyword && cocokJenis;
-        });
+    // Menyaring data transaksi berdasarkan kata kunci dan kedua filter
+    const hasil: TransaksiParkir[] = daftarTransaksi.filter((item) => {
+        const cocokKeyword: boolean =
+            keyword === "" ||
+            item.platNomor.toLowerCase().includes(keyword) ||
+            item.jenisKendaraan.toLowerCase().includes(keyword) ||
+            item.id.toLowerCase().includes(keyword);
+
+        const cocokJenis: boolean =
+            filterJenis === 0 ||
+            item.jenisKendaraan.toLowerCase() === jenisFilter.toLowerCase();
+
+        const cocokMember: boolean =
+            filterMember === 0 ||
+            (filterMember === 1 && item.isMember) ||
+            (filterMember === 2 && !item.isMember);
+
+        return cocokKeyword && cocokJenis && cocokMember;
+    });
 
     console.log("\n========== HASIL PENCARIAN ==========");
 
+    // Kasus tepi: apabila tidak ada transaksi yang cocok dengan kriteria
     if (hasil.length === 0) {
-        console.log("Tidak ada transaksi yang cocok.");
+        console.log("Tidak ada transaksi yang cocok dengan kriteria pencarian.");
         console.log("Jumlah data ditemukan: 0");
         return;
     }
 
-    for (const transaksi of hasil) {
+    // Menggunakan perulangan for klasik untuk menampilkan daftar hasil bernomor dan total tarif
+    let totalTarifHasil: number = 0;
+    for (let i: number = 0; i < hasil.length; i++) {
+        const transaksi: TransaksiParkir = hasil[i];
+        totalTarifHasil = totalTarifHasil + transaksi.totalBayar;
+
         console.log("--------------------------------------");
+        console.log(`Hasil #${i + 1}`);
         console.log(`ID          : ${transaksi.id}`);
         console.log(`Plat Nomor  : ${transaksi.platNomor}`);
         console.log(`Kendaraan   : ${transaksi.jenisKendaraan}`);
+        console.log(`Durasi      : ${transaksi.durasiJam} jam`);
+        console.log(`Status      : ${transaksi.isMember ? "Member" : "Non-Member"}`);
         console.log(`Total Bayar : Rp ${transaksi.totalBayar}`);
     }
 
+    // Menghitung rata-rata tarif hasil pencarian menggunakan operator /=
+    let rataRataHasil: number = totalTarifHasil;
+    rataRataHasil /= hasil.length;
+
     console.log("--------------------------------------");
-    console.log(`Jumlah data ditemukan: ${hasil.length}`);
+    console.log(`Jumlah data ditemukan : ${hasil.length} transaksi`);
+    console.log(`Total tarif hasil     : Rp ${totalTarifHasil}`);
+    console.log(`Rata-rata tarif hasil : Rp ${Math.round(rataRataHasil)}`);
 }
 // 12. MENU UTAMA
 
@@ -963,8 +1008,35 @@ function main(): void {
                 hapusTransaksi();
                 break;
 
-            case "5":
-                cariTransaksi();
+           case "5":
+                // Perulangan agar pengguna dapat melakukan pencarian berulang tanpa kembali ke menu utama
+                while (true) {
+                    cariTransaksi();
+
+                    // Jika data masih kosong, langsung kembali ke menu utama tanpa konfirmasi ulang
+                    if (daftarTransaksi.length === 0) {
+                        break;
+                    }
+
+                    let cariLagi: string = "";
+
+                    // Validasi input konfirmasi pencarian lagi (y/n)
+                    while (true) {
+                        cariLagi = inputTeks(
+                            "\nIngin mencari transaksi lagi? (y/n): "
+                        ).toLowerCase();
+
+                        if (cariLagi === "y" || cariLagi === "n") {
+                            break;
+                        }
+
+                        console.log("[ERROR] Pilihan tidak valid! Masukkan y atau n.");
+                    }
+
+                    if (cariLagi === "n") {
+                        break;
+                    }
+                }
                 break;
 
             case "6":
