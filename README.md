@@ -24,8 +24,7 @@ Program Studi Teknologi Informasi, Fakultas Vokasi, Universitas Brawijaya (2026)
 ### Langkah-Langkah
 1. **Clone repositori ini:**
    ```bash
-   git clone [https://github.com/AhmadFirdaus67/UAS_pemdas_Kelompok9.git](https://github.com/AhmadFirdaus67/UAS_pemdas_Kelompok9.git)
-   cd UAS_pemdas_Kelompok9
+  https://github.com/AhmadFirdaus67/UAS_pemdas_Kelompok9.git
    ```
 2. **Instal dependensi proyek:**
    ```bash
